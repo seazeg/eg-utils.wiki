@@ -85,6 +85,7 @@
   - [getQueryParam (param) 获取url中指定参数值](#getqueryparam-param-%e8%8e%b7%e5%8f%96url%e4%b8%ad%e6%8c%87%e5%ae%9a%e5%8f%82%e6%95%b0%e5%80%bc)
   - [parseQueryParam (url) url地址参数序列化](#parsequeryparam-url-url%e5%9c%b0%e5%9d%80%e5%8f%82%e6%95%b0%e5%ba%8f%e5%88%97%e5%8c%96)
   - [stringfyQueryParam (paramObj) url参数对象反序列化](#stringfyqueryparam-paramobj-url%e5%8f%82%e6%95%b0%e5%af%b9%e8%b1%a1%e5%8f%8d%e5%ba%8f%e5%88%97%e5%8c%96)
+  - [updateQueryStringParameter (uri, key, value) 向url中追加参数](#updatequerystringparameter-uri-key-value-%e5%90%91url%e4%b8%ad%e8%bf%bd%e5%8a%a0%e5%8f%82%e6%95%b0)
   - [setCookie (key,value) 设置cookie](#setcookie-keyvalue-%e8%ae%be%e7%bd%aecookie)
   - [getCookie (key) 获取指定cookie](#getcookie-key-%e8%8e%b7%e5%8f%96%e6%8c%87%e5%ae%9acookie)
   - [delCookie (key) 删除指定cookie](#delcookie-key-%e5%88%a0%e9%99%a4%e6%8c%87%e5%ae%9acookie)
@@ -93,7 +94,8 @@
   - [storageSet(key,value,type,expires) storage存储(可设置过期时间) type默认local,反之session](#storagesetkeyvaluetypeexpires-storage%e5%ad%98%e5%82%a8%e5%8f%af%e8%ae%be%e7%bd%ae%e8%bf%87%e6%9c%9f%e6%97%b6%e9%97%b4-type%e9%bb%98%e8%ae%a4local%e5%8f%8d%e4%b9%8bsession)
   - [storageGet(key,type) storage存储(可设置过期时间) type默认local,反之session](#storagegetkeytype-storage%e5%ad%98%e5%82%a8%e5%8f%af%e8%ae%be%e7%bd%ae%e8%bf%87%e6%9c%9f%e6%97%b6%e9%97%b4-type%e9%bb%98%e8%ae%a4local%e5%8f%8d%e4%b9%8bsession)
   - [storageRemove(key,type) storage存储(可设置过期时间) type默认local,反之session](#storageremovekeytype-storage%e5%ad%98%e5%82%a8%e5%8f%af%e8%ae%be%e7%bd%ae%e8%bf%87%e6%9c%9f%e6%97%b6%e9%97%b4-type%e9%bb%98%e8%ae%a4local%e5%8f%8d%e4%b9%8bsession)
-  
+
+
 &nbsp; 
 ## 基础判断函数 
 ### isString (value) 判断字符串类型
@@ -479,6 +481,10 @@ egUtils.parseQueryParam('http://www.google.com/?lan=cn&id=100') //{lan:'cn',id:'
 ### stringfyQueryParam (paramObj) url参数对象反序列化
 ```javascript
 egUtils.parseQueryParam({lan:'cn',id:'100'}) //lan=cn&id=100
+```
+### updateQueryStringParameter (uri, key, value) 向url中追加参数
+```javascript
+egUtils.updateQueryStringParameter('http://www.baidu.com?x=1','pm',1) //http://www.baidu.com?x=1&pm=1
 ```
 
 ### setCookie (key,value) 设置cookie
